@@ -21,7 +21,7 @@
             border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; display: none;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        
+
         /* Priority Selection Styles */
         .priority-box {
             transition: all 0.2s;
@@ -36,7 +36,7 @@
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
             border: 2px solid #5D4037;
         }
-        
+
         /* Login Modal */
         .login-modal {
             position: fixed;
@@ -50,7 +50,7 @@
             justify-content: center;
             z-index: 1000;
         }
-        
+
         /* Report Table Styles */
         .report-table th {
             background-color: #5D4037;
@@ -68,20 +68,20 @@
         <div class="bg-white p-8 rounded-lg shadow-xl max-w-md w-full mx-4">
             <h2 class="text-2xl font-bold text-[#5D4037] mb-6">Login Required</h2>
             <p class="text-stone-600 mb-6">Please login to resolve tool breakdowns</p>
-            
+
             <div class="space-y-4">
                 <div>
                     <label class="block text-sm font-bold mb-1">Username</label>
                     <input type="text" id="loginUsername" class="w-full border border-stone-300 p-2 rounded focus:outline-none focus:border-[#5D4037]">
                 </div>
-                
+
                 <div>
                     <label class="block text-sm font-bold mb-1">Password</label>
                     <input type="password" id="loginPassword" class="w-full border border-stone-300 p-2 rounded focus:outline-none focus:border-[#5D4037]">
                 </div>
-                
+
                 <div id="loginError" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded"></div>
-                
+
                 <div class="flex gap-2 pt-2">
                     <button onclick="attemptLogin()" class="flex-grow bg-[#5D4037] hover:bg-[#3E2723] text-white font-bold py-2 rounded transition">
                         Login
@@ -95,7 +95,7 @@
     </div>
 
     <header class="bg-[#5D4037] text-white p-6 shadow-lg">
-        <div class="container mx-auto flex flex-col md:flex-row items-center md:justify-between gap-4">            
+        <div class="container mx-auto flex flex-col md:flex-row items-center md:justify-between gap-4">
             <div class="text-center md:text-left">
                 <h1 class="text-3xl font-bold tracking-wide">TECHNOSPACE ENGINEERS</h1>
                 <p class="text-stone-300 text-sm">
@@ -121,19 +121,18 @@
 
         <section id="reportSection" class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-xl border-t-4 border-[#5D4037]">
             <h2 class="text-2xl font-bold text-[#5D4037] mb-6 border-b pb-2">Report New Breakdown</h2>
-            
+
             <form id="breakdownForm" class="space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-sm font-bold mb-1">Tool Number/Machine Number <span class="text-red-500">*</span></label>
-                        <input type="text" id="toolNumber" required placeholder="e.g. TT1738/P-50A" 
+                        <input type="text" id="toolNumber" required placeholder="e.g. TT1738/P-50A"
                             class="w-full border border-stone-300 p-2 rounded focus:outline-none focus:border-[#5D4037] bg-stone-50">
                     </div>
-                    
-                    <!-- NEW FIELD ADDED HERE -->
+
                     <div>
                         <label class="block text-sm font-bold mb-1">TS Code</label>
-                        <input type="text" id="tsPartNumber" placeholder="e.g. 400" 
+                        <input type="text" id="tsPartNumber" placeholder="e.g. 400"
                             class="w-full border border-stone-300 p-2 rounded focus:outline-none focus:border-[#5D4037] bg-stone-50" pattern="[0-9]{3,4}" maxlength="4">
                     </div>
 
@@ -159,16 +158,13 @@
                     <label class="block text-sm font-bold mb-2">Priority Level <span class="text-red-500">*</span></label>
                     <div class="flex gap-6 justify-start items-center">
                         <input type="hidden" id="priorityValue" required>
-                        
+
                         <div onclick="selectPriority('Urgent')" id="prio-Urgent" class="priority-box bg-red-600 w-24 h-10 rounded flex items-center justify-center text-white font-bold text-xs shadow-sm">
                             URGENT
                         </div>
                         <div onclick="selectPriority('Medium')" id="prio-Medium" class="priority-box bg-yellow-500 w-24 h-10 rounded flex items-center justify-center text-white font-bold text-xs shadow-sm">
                             MEDIUM
                         </div>
-                        <!-- <div onclick="selectPriority('Low')" id="prio-Low" class="priority-box bg-green-600 w-24 h-10 rounded flex items-center justify-center text-white font-bold text-xs shadow-sm">
-                            LOW
-                        </div> -->
                     </div>
                     <p id="prioError" class="text-red-500 text-xs mt-1 hidden">Please select a priority.</p>
                 </div>
@@ -191,7 +187,7 @@
 
                     <div>
                         <label class="block text-sm font-bold mb-1">Issue Description / Details <span class="text-red-500">*</span></label>
-                        <input type="text" id="breakdownDetail" required placeholder="Describe specific location/issue..." 
+                        <input type="text" id="breakdownDetail" required placeholder="Describe specific location/issue..."
                             class="w-full border border-stone-300 p-2 rounded focus:outline-none focus:border-[#5D4037] bg-stone-50">
                     </div>
                 </div>
@@ -199,13 +195,13 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-bold mb-1">Breakdown Date/Time</label>
-                        <input type="datetime-local" id="breakdownTime" required 
+                        <input type="datetime-local" id="breakdownTime" required
                             class="w-full border border-stone-300 p-2 rounded focus:outline-none focus:border-[#5D4037] bg-stone-50">
                     </div>
 
                     <div>
                         <label class="block text-sm font-bold mb-1">Reported By</label>
-                        <input type="text" id="reportedBy" required placeholder="Name" 
+                        <input type="text" id="reportedBy" required placeholder="Name"
                             class="w-full border border-stone-300 p-2 rounded focus:outline-none focus:border-[#5D4037] bg-stone-50">
                     </div>
                 </div>
@@ -213,11 +209,11 @@
                 <div>
                     <label class="block text-sm font-bold mb-1">Attach Photo</label>
                     <div class="flex flex-col md:flex-row gap-2">
-                        <input type="file" id="breakdownPhoto" accept="image/*" 
+                        <input type="file" id="breakdownPhoto" accept="image/*"
                             class="flex-grow text-sm text-stone-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-[#5D4037] file:text-white hover:file:bg-[#3E2723]">
-                        
+
                         <!-- Camera Button -->
-                        <button type="button" onclick="openCameraForPhoto()" 
+                        <button type="button" onclick="openCameraForPhoto()"
                             class="bg-[#5D4037] hover:bg-[#3E2723] text-white px-4 py-2 rounded flex items-center gap-2 whitespace-nowrap">
                             <span>📷 Camera</span>
                         </button>
@@ -249,7 +245,7 @@
             </div>
 
             <div id="searchResults" class="space-y-4 grid grid-cols-1 gap-4"></div>
-            
+
             <div id="paginationContainer" class="hidden text-center mt-6">
                 <div class="flex justify-center items-center gap-4">
                     <button onclick="loadPreviousPage()" id="prevBtn" class="bg-stone-400 hover:bg-stone-500 text-white font-bold py-2 px-4 rounded shadow disabled:opacity-50 disabled:cursor-not-allowed">
@@ -265,7 +261,7 @@
             <div id="resolutionFormContainer" class="hidden mt-8 bg-white p-6 rounded shadow-lg border border-green-200">
                 <h3 class="font-bold text-lg mb-4 text-[#5D4037] border-b pb-2">Closing Ticket #<span id="resSerialDisplay"></span></h3>
                 <input type="hidden" id="resSerialId">
-                
+
                 <div class="space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
@@ -284,18 +280,18 @@
                     </div>
 
                     <div>
-                    <label class="block text-sm font-bold mb-1">Attach Resolution Photo (Optional)</label>
-                    <div class="flex flex-col md:flex-row gap-2">
-                        <input type="file" id="resolutionPhoto" accept="image/*" 
-                            class="flex-grow text-sm text-stone-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-[#5D4037] file:text-white hover:file:bg-[#3E2723]">
-                        
-                        <!-- Camera Button for Resolution -->
-                        <button type="button" onclick="openCameraForResolutionPhoto()" 
-                            class="bg-[#5D4037] hover:bg-[#3E2723] text-white px-4 py-2 rounded flex items-center gap-2 whitespace-nowrap">
-                            <span>📷 Camera</span>
-                        </button>
+                        <label class="block text-sm font-bold mb-1">Attach Resolution Photo (Optional)</label>
+                        <div class="flex flex-col md:flex-row gap-2">
+                            <input type="file" id="resolutionPhoto" accept="image/*"
+                                class="flex-grow text-sm text-stone-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-[#5D4037] file:text-white hover:file:bg-[#3E2723]">
+
+                            <!-- Camera Button for Resolution -->
+                            <button type="button" onclick="openCameraForResolutionPhoto()"
+                                class="bg-[#5D4037] hover:bg-[#3E2723] text-white px-4 py-2 rounded flex items-center gap-2 whitespace-nowrap">
+                                <span>📷 Camera</span>
+                            </button>
+                        </div>
                     </div>
-                </div>
                     <button onclick="submitResolution()" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-3 rounded shadow">Close Ticket & Mark Resolved</button>
                 </div>
             </div>
@@ -304,9 +300,9 @@
         <!-- Report Generation Section -->
         <section id="reportGenerationSection" class="hidden max-w-6xl mx-auto bg-white p-8 rounded-lg shadow-xl border-t-4 border-blue-700">
             <div class="flex justify-between mb-6 border-b border-stone-300 pb-2">
-                <h2 class="text-2xl font-bold text-blue-800">Generate Resolved Issues Report</h2>
+                <h2 class="text-2xl font-bold text-blue-800">Generate Breakdown Report</h2>
                 <div class="flex flex-col md:flex-row gap-2">
-                    <button onclick="downloadPDF()" class="bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded shadow text-sm">
+                    <button id="pdfBtn" onclick="downloadPDF()" class="bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded shadow text-sm disabled:opacity-50">
                         Download PDF Report
                     </button>
                     <button onclick="toggleSection('report')" class="text-sm underline text-stone-600">Back to Report</button>
@@ -341,7 +337,7 @@
                         </button>
                     </div>
                 </div>
-                
+
                 <div class="text-sm text-stone-600 flex justify-between">
                     <div id="reportStats" class="font-bold"></div>
                     <div id="reportGeneratedTime"></div>
@@ -373,7 +369,7 @@
                     </tbody>
                 </table>
             </div>
-            
+
             <div id="reportPagination" class="hidden text-center mt-6">
                 <div class="flex justify-center items-center gap-4">
                     <button onclick="prevReportPage()" id="reportPrevBtn" class="bg-stone-400 hover:bg-stone-500 text-white font-bold py-2 px-4 rounded shadow disabled:opacity-50">
@@ -385,9 +381,9 @@
                     </button>
                 </div>
             </div>
-            
+
             <div id="noReportData" class="text-center text-stone-500 italic p-8 hidden">
-                No resolved issues found for the selected criteria.
+                No issues found for the selected criteria.
             </div>
         </section>
 
@@ -430,6 +426,19 @@
             return `${year}-${month}-${day}T${hours}:${minutes}`;
         }
 
+        // --- HELPER FUNCTION: Get local date string (YYYY-MM-DD) ---
+        function getLocalDateString(date = new Date()) {
+            return getLocalDateTimeString(date).split('T')[0];
+        }
+
+        // --- HELPER FUNCTION: Parse "YYYY-MM-DDTHH:MM" as local time ---
+        function parseLocalDateTime(str) {
+            const [datePart, timePart = '00:00'] = String(str).split('T');
+            const [y, m, d] = datePart.split('-').map(Number);
+            const [hh, mm] = timePart.split(':').map(Number);
+            return new Date(y, m - 1, d, hh, mm);
+        }
+
         // --- HELPER FUNCTION: Format datetime for display (local time) ---
         function formatLocalDateTime(datetimeString) {
             if (!datetimeString) return 'N/A';
@@ -437,52 +446,44 @@
                 .replace('T', ' ')
                 .replace(/(\+00:00|Z)$/, '');
         }
-        
-        function getTimeDiffFromNow(breakdownTimeStr) {
-            function parseLocalDateTime(str) {
-                const [datePart, timePart] = str.split('T');
-                const [y, m, d] = datePart.split('-').map(Number);
-                const [hh, mm] = timePart.split(':').map(Number);
-                return new Date(y, m - 1, d, hh, mm);
-            }
 
-            const start = parseLocalDateTime(breakdownTimeStr);
-            const now = new Date();
-
-            const diffMs = now - start;
-            const totalMinutes = Math.floor(diffMs / (1000 * 60));
-
-            // Convert to days and hours if more than 24 hours
-            if (totalMinutes >= 1440) { // 24 hours * 60 minutes = 1440 minutes
-                const totalHours = Math.floor(totalMinutes / 60);
+        // --- HELPER FUNCTION: Format minutes as "X day(s) Y hr" / "Y hr Z min" / "Z min" ---
+        function formatMinutes(totalMinutes) {
+            const t = Math.abs(totalMinutes);
+            if (t >= 1440) {
+                const totalHours = Math.floor(t / 60);
                 const days = Math.floor(totalHours / 24);
                 const hours = totalHours % 24;
                 return `${days} day${days !== 1 ? 's' : ''} ${hours} hr`;
-            } else {
-                const h = Math.floor(totalMinutes / 60);
-                const m = totalMinutes % 60;
-                if (h > 0) return `${h} hr ${m} min`;
-                return `${m} min`;
             }
-                }
+            const h = Math.floor(t / 60);
+            const m = t % 60;
+            return h > 0 ? `${h} hr ${m} min` : `${m} min`;
+        }
 
-
+        function getTimeDiffFromNow(breakdownTimeStr) {
+            const start = parseLocalDateTime(breakdownTimeStr);
+            const diffMs = new Date() - start;
+            return formatMinutes(Math.floor(diffMs / (1000 * 60)));
+        }
 
         // --- NAVIGATION ---
         function toggleSection(view) {
             document.getElementById('reportSection').classList.add('hidden');
             document.getElementById('resolveSection').classList.add('hidden');
             document.getElementById('reportGenerationSection').classList.add('hidden');
-            
-            if(view === 'resolve') {
+
+            if (view === 'resolve') {
                 // Check login before showing resolve section
                 if (!isLoggedIn) {
                     toggleLoginModal(true);
+                    // keep the report form visible behind the modal
+                    document.getElementById('reportSection').classList.remove('hidden');
                     return;
                 }
                 document.getElementById('resolveSection').classList.remove('hidden');
-                document.getElementById('searchQuery').value = ""; 
-                searchBreakdown(); 
+                document.getElementById('searchQuery').value = "";
+                searchBreakdown();
             } else if (view === 'report') {
                 document.getElementById('reportSection').classList.remove('hidden');
             } else if (view === 'generateReport') {
@@ -530,9 +531,9 @@
             document.getElementById('currentUser').textContent = username;
             document.getElementById('userDisplay').classList.remove('hidden');
             document.getElementById('resolvedBy').value = username;
-            
+
             toggleLoginModal(false);
-            
+
             // Auto-switch to resolve section
             toggleSection('resolve');
         }
@@ -548,9 +549,9 @@
         function selectPriority(level) {
             document.getElementById('priorityValue').value = level;
             ['Urgent', 'Medium'].forEach(l => {
-                document.getElementById('prio-'+l).classList.remove('selected');
+                document.getElementById('prio-' + l).classList.remove('selected');
             });
-            document.getElementById('prio-'+level).classList.add('selected');
+            document.getElementById('prio-' + level).classList.add('selected');
             document.getElementById('prioError').classList.add('hidden');
         }
 
@@ -580,9 +581,9 @@
         // --- SUBMIT REPORT (WITH DUPLICATE CHECK) ---
         document.getElementById('breakdownForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            
+
             const priority = document.getElementById('priorityValue').value;
-            if(!priority) {
+            if (!priority) {
                 document.getElementById('prioError').classList.remove('hidden');
                 return;
             }
@@ -591,7 +592,7 @@
             const loader = document.getElementById('submitLoader');
             const toolNumber = document.getElementById('toolNumber').value.toUpperCase().trim();
             const tsPartNumber = document.getElementById('tsPartNumber').value;
-            
+
             btn.disabled = true;
             loader.style.display = 'inline-block';
 
@@ -609,7 +610,7 @@
                     "Do you want to continue and register this new breakdown anyway?\n\n" +
                     "Click OK to continue, Cancel to stop."
                 );
-                
+
                 if (!shouldContinue) {
                     btn.disabled = false;
                     loader.style.display = 'none';
@@ -646,7 +647,7 @@
                 document.getElementById('breakdownForm').reset();
                 // Reset Priority UI
                 ['Urgent', 'Medium'].forEach(l => {
-                    document.getElementById('prio-'+l).classList.remove('selected');
+                    document.getElementById('prio-' + l).classList.remove('selected');
                 });
                 document.getElementById('priorityValue').value = "";
                 document.getElementById('tsPartNumber').value = "";
@@ -663,7 +664,7 @@
             const query = document.getElementById('searchQuery').value.toUpperCase().trim();
             const resultsDiv = document.getElementById('searchResults');
             const paginationDiv = document.getElementById('paginationContainer');
-            
+
             resultsDiv.innerHTML = '<p class="text-stone-500 text-center py-4">Loading complaints...</p>';
             paginationDiv.classList.add('hidden');
             document.getElementById('resolutionFormContainer').classList.add('hidden');
@@ -728,17 +729,17 @@
 
         function renderBreakdownPage() {
             const resultsDiv = document.getElementById('searchResults');
-            
+
             let html = '';
             currentBreakdownData.forEach(item => {
                 // Priority Visuals
                 let borderClass = 'border-l-4 ';
                 let bgBadge = '';
-                
-                if(item.priority === 'Urgent') {
+
+                if (item.priority === 'Urgent') {
                     borderClass += 'border-red-600';
                     bgBadge = '<span class="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">URGENT</span>';
-                } else if(item.priority === 'Medium') {
+                } else if (item.priority === 'Medium') {
                     borderClass += 'border-yellow-500';
                     bgBadge = '<span class="bg-yellow-500 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">MEDIUM</span>';
                 } else {
@@ -748,7 +749,7 @@
 
                 // Image Link Logic
                 let imageLink = '';
-                if(item.breakdown_photo_url && item.breakdown_photo_url.length > 5) {
+                if (item.breakdown_photo_url && item.breakdown_photo_url.length > 5) {
                     imageLink = `
                         <a href="${item.breakdown_photo_url}" target="_blank" class="mt-2 inline-block text-blue-600 hover:text-blue-800 text-sm font-bold">
                             📄 View Photo on Drive
@@ -763,13 +764,13 @@
                         <div class="flex-grow">
                             <div class="flex justify-between items-center mb-1">
                                 <div class="flex items-center gap-2">
-                                    <span class="font-bold text-lg text-[#5D4037]}">${item.tool_number}</span>
+                                    <span class="font-bold text-lg text-[#5D4037]">${item.tool_number}</span>
                                     ${bgBadge}
                                 </div>
                                 <span class="text-xs bg-stone-200 px-2 py-1 rounded text-stone-600">#${item.serial_number}</span>
                             </div>
                             <p class="text-sm font-semibold text-stone-700">Type: ${item.tool_type}</p>
-                            
+
                             <div class="mt-2">
                                 <span class="bg-stone-100 border border-stone-300 px-2 py-0.5 text-xs font-bold rounded text-stone-600 uppercase">
                                     ${item.failure_reason || 'Unknown'}
@@ -826,11 +827,11 @@
             document.getElementById('resSerialId').value = serialNumber;
             document.getElementById('resolutionFormContainer').classList.remove('hidden');
             document.getElementById('resolutionTime').value = getLocalDateTimeString();
-            
+
             // Store breakdown time for resolution duration calculation
             document.getElementById('resolutionFormContainer').dataset.breakdownTime = data.breakdown_time;
-            
-            document.getElementById('resolutionFormContainer').scrollIntoView({behavior: 'smooth'});
+
+            document.getElementById('resolutionFormContainer').scrollIntoView({ behavior: 'smooth' });
         }
 
         // --- SUBMIT RESOLUTION ---
@@ -845,19 +846,13 @@
             const resTime = document.getElementById('resolutionTime').value;
             const remarks = document.getElementById('maintenanceRemarks').value;
 
-            if(!resTime) {
+            if (!resTime) {
                 alert("Please enter completion time");
                 return;
             }
 
             // Calculate resolution duration in minutes using local times
             const breakdownTime = document.getElementById('resolutionFormContainer').dataset.breakdownTime;
-            function parseLocalDateTime(str) {
-                const [datePart, timePart] = str.split('T');
-                const [y, m, d] = datePart.split('-').map(Number);
-                const [hh, mm] = timePart.split(':').map(Number);
-                return new Date(y, m - 1, d, hh, mm);
-            }
 
             const startTime = parseLocalDateTime(breakdownTime);
             const endTime = parseLocalDateTime(resTime);
@@ -866,7 +861,7 @@
             const minutes = totalMinutes % 60;
 
             const durationMinutes = totalMinutes;
-            const durationFormatted = hours > 0 
+            const durationFormatted = hours > 0
                 ? `${hours} hr ${minutes} min`
                 : `${minutes} min`;
 
@@ -884,7 +879,7 @@
                 })
                 .eq('serial_number', serialId);
 
-            if(error) {
+            if (error) {
                 alert("Error updating: " + error.message);
             } else {
                 alert(`Issue marked as Resolved!\nResolution time: ${durationFormatted}`);
@@ -897,15 +892,15 @@
             document.getElementById('reportSection').classList.add('hidden');
             document.getElementById('resolveSection').classList.add('hidden');
             document.getElementById('reportGenerationSection').classList.remove('hidden');
-            
-            // Set default dates (last 30 days) in local time
+
+            // Set default dates (last 30 days) in LOCAL time (toISOString would use UTC)
             const today = new Date();
             const lastMonth = new Date();
             lastMonth.setDate(today.getDate() - 30);
-            
-            document.getElementById('reportFromDate').value = lastMonth.toISOString().split('T')[0];
-            document.getElementById('reportToDate').value = today.toISOString().split('T')[0];
-            
+
+            document.getElementById('reportFromDate').value = getLocalDateString(lastMonth);
+            document.getElementById('reportToDate').value = getLocalDateString(today);
+
             loadReportData();
         }
 
@@ -914,15 +909,15 @@
             const fromDate = document.getElementById('reportFromDate').value;
             const toDate = document.getElementById('reportToDate').value;
             const toolNumber = document.getElementById('reportToolNumber').value.toUpperCase().trim();
-            
+
             if (!fromDate || !toDate) {
                 alert('Please select both from and to dates');
                 return;
             }
-            
+
             const start = page * REPORT_PAGE_SIZE;
             const end = start + REPORT_PAGE_SIZE - 1;
-            
+
             let query = supabaseClient
                 .from('tool_breakdowns')
                 .select('*', { count: 'exact' })
@@ -938,18 +933,18 @@
             if (toolNumber) {
                 query = query.ilike('tool_number', `%${toolNumber}%`);
             }
-            
+
             const { data, error, count } = await query;
-            
+
             if (error) {
                 console.error('Error loading report data:', error);
                 alert('Error loading report data');
                 return;
             }
-            
+
             currentReportData = data || [];
             currentReportPage = page;
-            
+
             if (currentReportData.length === 0) {
                 document.getElementById('reportTable').classList.add('hidden');
                 document.getElementById('noReportData').classList.remove('hidden');
@@ -959,26 +954,27 @@
                 document.getElementById('reportTable').classList.remove('hidden');
                 document.getElementById('noReportData').classList.add('hidden');
                 renderReportTable();
-                
+
                 // Update stats
                 const totalCount = count || currentReportData.length;
-                document.getElementById('reportStats').textContent = 
-                    `Showing ${start + 1}-${Math.min(end + 1, totalCount)} of ${totalCount} resolved issues`;
-                
+                document.getElementById('reportStats').textContent =
+                    `Showing ${start + 1}-${Math.min(end + 1, totalCount)} of ${totalCount} issues`;
+
                 // Update pagination
                 const totalPages = Math.ceil(totalCount / REPORT_PAGE_SIZE);
-                document.getElementById('reportPageInfo').textContent = 
+                document.getElementById('reportPageInfo').textContent =
                     `Page ${page + 1} of ${totalPages}`;
-                
+
                 document.getElementById('reportPrevBtn').disabled = page === 0;
                 document.getElementById('reportNextBtn').disabled = end + 1 >= totalCount;
                 document.getElementById('reportPagination').classList.remove('hidden');
             }
-            
+
             // Update generated time
-            document.getElementById('reportGeneratedTime').textContent = 
+            document.getElementById('reportGeneratedTime').textContent =
                 `Generated on: ${new Date().toLocaleString()}`;
         }
+
         // --- CAMERA FUNCTIONS ---
         function openCameraForPhoto() {
             openCamera('breakdownPhoto');
@@ -993,32 +989,32 @@
             const tempInput = document.createElement('input');
             tempInput.type = 'file';
             tempInput.accept = 'image/*';
-            
+
             // Set capture attribute to use camera
             tempInput.setAttribute('capture', 'environment'); // 'environment' for rear camera, 'user' for front
-            
+
             // When user selects/takes a photo
             tempInput.onchange = function(e) {
                 if (e.target.files && e.target.files[0]) {
                     // Get the target file input
                     const targetInput = document.getElementById(targetInputId);
-                    
+
                     // Create a DataTransfer object to set files
                     const dataTransfer = new DataTransfer();
                     dataTransfer.items.add(e.target.files[0]);
-                    
+
                     // Assign the file to the target input
                     targetInput.files = dataTransfer.files;
-                    
+
                     // Trigger change event on target input
                     const changeEvent = new Event('change', { bubbles: true });
                     targetInput.dispatchEvent(changeEvent);
-                    
+
                     // Show success message
                     showNotification('Photo captured successfully!', 'success');
                 }
             };
-            
+
             // Trigger click on the temporary input
             tempInput.click();
         }
@@ -1029,11 +1025,11 @@
             if (existingNotification) {
                 existingNotification.remove();
             }
-            
+
             // Create notification
             const notification = document.createElement('div');
             notification.className = `camera-notification fixed top-4 right-4 px-4 py-3 rounded-lg shadow-lg z-50 transition-all duration-300 ${
-                type === 'success' ? 'bg-green-100 border border-green-400 text-green-700' : 
+                type === 'success' ? 'bg-green-100 border border-green-400 text-green-700' :
                 'bg-blue-100 border border-blue-400 text-blue-700'
             }`;
             notification.innerHTML = `
@@ -1042,9 +1038,9 @@
                     <span>${message}</span>
                 </div>
             `;
-            
+
             document.body.appendChild(notification);
-            
+
             // Auto-remove after 3 seconds
             setTimeout(() => {
                 notification.style.opacity = '0';
@@ -1056,71 +1052,32 @@
         function renderReportTable() {
             const tbody = document.getElementById('reportTableBody');
             let html = '';
-            
+
             currentReportData.forEach(item => {
                 const breakdownTime = formatLocalDateTime(item.breakdown_time);
                 const resolutionTime = formatLocalDateTime(item.resolution_time);
                 let duration = 'N/A';
-                
-                // Determine row color ONLY based on status
+
+                // Row color ONLY based on status
                 let rowBgColor = '';
                 let durationTextColor = '';
-                
+
                 if (item.status === 'Resolved') {
-                    rowBgColor = 'bg-green-100';     // Always green for resolved
+                    rowBgColor = 'bg-green-100';
                     durationTextColor = 'text-green-700';
                 } else {
-                    rowBgColor = 'bg-red-100';       // Always red for pending/unresolved
+                    rowBgColor = 'bg-red-100';
                     durationTextColor = 'text-red-700';
                 }
-                
-                // Duration text - UPDATED FOR DAYS FORMAT FOR BOTH RESOLVED AND UNRESOLVED
-                if (item.resolution_duration_minutes !== null && item.status === 'Resolved') {
-                    const totalMinutes = Math.abs(item.resolution_duration_minutes);
-                    
-                    // Convert to days and hours if more than 24 hours
-                    if (totalMinutes >= 1440) { // 24 hours * 60 minutes = 1440 minutes
-                        const totalHours = Math.floor(totalMinutes / 60);
-                        const days = Math.floor(totalHours / 24);
-                        const hours = totalHours % 24;
-                        duration = `${days} day${days !== 1 ? 's' : ''} ${hours} hr`;
-                    } else {
-                        const h = Math.floor(totalMinutes / 60);
-                        const m = totalMinutes % 60;
-                        duration = h > 0 ? `${h} hr ${m} min` : `${m} min`;
-                    }
-                } else if (item.status !== 'Resolved') {
-                    // Calculate duration for unresolved issues (from breakdown time to now)
-                    const breakdownDateTime = item.breakdown_time;
-                    function parseLocalDateTime(str) {
-                        const [datePart, timePart] = str.split('T');
-                        const [y, m, d] = datePart.split('-').map(Number);
-                        const [hh, mm] = timePart.split(':').map(Number);
-                        return new Date(y, m - 1, d, hh, mm);
-                    }
 
-                    const start = parseLocalDateTime(breakdownDateTime);
-                    const now = new Date();
-                    const diffMs = now - start;
-                    const totalMinutes = Math.floor(diffMs / (1000 * 60));
-
-                    // Convert to days and hours if more than 24 hours
-                    if (totalMinutes >= 1440) {
-                        const totalHours = Math.floor(totalMinutes / 60);
-                        const days = Math.floor(totalHours / 24);
-                        const hours = totalHours % 24;
-                        duration = `since ${days} day${days !== 1 ? 's' : ''} ${hours} hr`;
-                    } else {
-                        const h = Math.floor(totalMinutes / 60);
-                        const m = totalMinutes % 60;
-                        if (h > 0) {
-                            duration = `since ${h} hr ${m} min`;
-                        } else {
-                            duration = `since ${m} min`;
-                        }
-                    }
+                // Duration text
+                if (item.resolution_duration_minutes !== null && item.resolution_duration_minutes !== undefined && item.status === 'Resolved') {
+                    duration = formatMinutes(item.resolution_duration_minutes);
+                } else if (item.status !== 'Resolved' && item.breakdown_time) {
+                    // Unresolved: time elapsed since breakdown
+                    duration = 'since ' + getTimeDiffFromNow(item.breakdown_time);
                 }
-                
+
                 // Photo links
                 let photoLinks = '';
                 if (item.breakdown_photo_url) {
@@ -1132,11 +1089,11 @@
                 if (!photoLinks) {
                     photoLinks = '<span class="text-xs text-stone-400">No photos</span>';
                 }
-                
+
                 html += `
                     <tr class="border-b ${rowBgColor}">
                         <td class="p-2 border border-stone-200 text-xs">${item.serial_number}</td>
-                        
+
                         <td class="p-2 border border-stone-200 font-bold ${
                             item.status === 'Resolved' ? 'text-green-800' : 'text-red-800'
                         }">
@@ -1145,10 +1102,10 @@
 
                         <td class="p-2 border border-stone-200 font-bold">${item.tool_number}</td>
                         <td class="p-2 border border-stone-200">${item.ts_part_number || '-'}</td>
-                        <td class="p-2 border border-stone-200">${item.tool_type}</td>
+                        <td class="p-2 border border-stone-200">${item.tool_type || '-'}</td>
                         <td class="p-2 border border-stone-200">${item.failure_reason || '-'}</td>
-                        <td class="p-2 border border-stone-200">${item.breakdown_type}</td>
-                        <td class="p-2 border border-stone-200">${item.reported_by}</td>
+                        <td class="p-2 border border-stone-200">${item.breakdown_type || '-'}</td>
+                        <td class="p-2 border border-stone-200">${item.reported_by || '-'}</td>
                         <td class="p-2 border border-stone-200 text-xs">${breakdownTime}</td>
                         <td class="p-2 border border-stone-200">${item.resolved_by || '-'}</td>
 
@@ -1170,7 +1127,7 @@
                     </tr>
                 `;
             });
-            
+
             tbody.innerHTML = html;
         }
 
@@ -1183,112 +1140,144 @@
             loadReportData(currentReportPage - 1);
         }
 
+        // --- PDF DOWNLOAD ---
         async function downloadPDF() {
-            const statusFilter = document.getElementById('reportStatusFilter').value;
-            const fromDate = document.getElementById('reportFromDate').value;
-            const toDate = document.getElementById('reportToDate').value;
-            const toolNumber = document.getElementById('reportToolNumber').value;
-            
-            // Fetch all data for PDF (not just current page)
-            let query = supabaseClient
-                .from('tool_breakdowns')
-                .select('*')
-                .gte('breakdown_time', fromDate + 'T00:00:00')
-                .lte('breakdown_time', toDate + 'T23:59:59')
-                .order('breakdown_time', { ascending: false });
-            if (statusFilter !== 'all') {
-                query = query.eq('status', statusFilter);
-            }
+            const btn = document.getElementById('pdfBtn');
+            const originalLabel = btn.textContent;
 
-            if (toolNumber) {
-                query = query.ilike('tool_number', `%${toolNumber}%`);
+            try {
+                const statusFilter = document.getElementById('reportStatusFilter').value;
+                const fromDate = document.getElementById('reportFromDate').value;
+                const toDate = document.getElementById('reportToDate').value;
+                const toolNumber = document.getElementById('reportToolNumber').value.toUpperCase().trim();
+
+                if (!fromDate || !toDate) {
+                    alert('Please select both from and to dates');
+                    return;
+                }
+
+                if (typeof window.jspdf === 'undefined') {
+                    alert('PDF library not loaded. Please check your internet connection and try again.');
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.textContent = 'Generating...';
+
+                // Fetch ALL matching rows (Supabase returns max 1000 per request, so loop in chunks)
+                const CHUNK = 1000;
+                let allData = [];
+                let from = 0;
+
+                while (true) {
+                    let query = supabaseClient
+                        .from('tool_breakdowns')
+                        .select('*')
+                        .gte('breakdown_time', fromDate + 'T00:00:00')
+                        .lte('breakdown_time', toDate + 'T23:59:59')
+                        .order('breakdown_time', { ascending: false })
+                        .range(from, from + CHUNK - 1);
+
+                    if (statusFilter !== 'all') {
+                        query = query.eq('status', statusFilter);
+                    }
+
+                    if (toolNumber) {
+                        query = query.ilike('tool_number', `%${toolNumber}%`);
+                    }
+
+                    const { data, error } = await query;
+
+                    if (error) throw new Error(error.message);
+
+                    allData = allData.concat(data || []);
+                    if (!data || data.length < CHUNK) break;
+                    from += CHUNK;
+                }
+
+                if (allData.length === 0) {
+                    alert('No data available for PDF generation');
+                    return;
+                }
+
+                generatePDF(allData, fromDate, toDate);
+
+            } catch (err) {
+                console.error('PDF generation failed:', err);
+                alert('PDF generation failed: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalLabel;
             }
-            
-            const { data, error } = await query;
-            
-            if (error || !data || data.length === 0) {
-                alert('No data available for PDF generation');
-                return;
-            }
-            
-            if (typeof window.jspdf === 'undefined') {
-                alert('PDF library not loaded. Please wait and try again.');
-                return;
-            }
-            
-            generatePDF(data, fromDate, toDate);
         }
 
         function generatePDF(data, fromDate, toDate) {
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF('landscape');
-            
+
+            // Helpers (all null-safe: unresolved tickets have null resolution fields)
+            const truncate = (s, n) => s ? (s.length > n ? s.substring(0, n) + '...' : s) : '-';
+            const dateOnly = (s) => s ? String(s).split('T')[0] : '-';
+            const fmtDuration = (item) => {
+                if (item.status !== 'Resolved' || item.resolution_duration_minutes === null || item.resolution_duration_minutes === undefined) {
+                    return 'OPEN';
+                }
+                return formatMinutes(item.resolution_duration_minutes);
+            };
+
             // Title
             doc.setFontSize(18);
-            doc.text('Technospace Engineers - Resolved Issues Report', 14, 15);
+            doc.text('Technospace Engineers - Breakdown Report', 14, 15);
             doc.setFontSize(11);
             doc.text(`Period: ${fromDate} to ${toDate}`, 14, 22);
             doc.text(`Generated on: ${new Date().toLocaleString()}`, 14, 28);
             doc.text(`Total Issues: ${data.length}`, 14, 34);
-            
+
             // Prepare table data
             const tableData = data.map(item => [
                 item.serial_number,
-                item.status,
-                item.tool_number,
+                item.status || '-',
+                item.tool_number || '-',
                 item.ts_part_number || '-',
-                item.tool_type,
+                item.tool_type || '-',
                 item.failure_reason || '-',
-                item.breakdown_type.substring(0, 30) + (item.breakdown_type.length > 30 ? '...' : ''),
-                item.reported_by,
-                item.breakdown_time.split('T')[0], // Date only
+                truncate(item.breakdown_type, 30),
+                item.reported_by || '-',
+                dateOnly(item.breakdown_time),
                 item.resolved_by || '-',
-                item.resolution_time.split('T')[0], // Date only
-                (() => {
-                    if (item.status !== 'Resolved') return 'OPEN';
-                    const t = Math.abs(item.resolution_duration_minutes);
-                    
-                    // Convert to days and hours if more than 24 hours
-                    if (t >= 1440) { // 24 hours * 60 minutes = 1440 minutes
-                        const totalHours = Math.floor(t / 60);
-                        const days = Math.floor(totalHours / 24);
-                        const hours = totalHours % 24;
-                        return `${days} day${days !== 1 ? 's' : ''} ${hours} hr`;
-                    } else {
-                        const h = Math.floor(t / 60);
-                        const m = t % 60;
-                        return h > 0 ? `${h} hr ${m} min` : `${m} min`;
-                    }
-                })(),
-                item.maintenance_remarks ? (item.maintenance_remarks.substring(0, 40) + (item.maintenance_remarks.length > 40 ? '...' : '')) : '-'
+                dateOnly(item.resolution_time),
+                fmtDuration(item),
+                truncate(item.maintenance_remarks, 40)
             ]);
-            
+
             // Add table
             doc.autoTable({
                 head: [
-                ['Serial', 'Status', 'Tool No', 'TS Part', 'Type', 'Failure Reason', 'Issue', 'Reported By', 'Breakdown Date', 'Resolved By', 'Resolution Date', 'Duration', 'Remarks']
+                    ['Serial', 'Status', 'Tool No', 'TS Part', 'Type', 'Failure Reason', 'Issue', 'Reported By', 'Breakdown Date', 'Resolved By', 'Resolution Date', 'Duration', 'Remarks']
                 ],
                 body: tableData,
                 startY: 40,
+                margin: { left: 8, right: 8 },
                 theme: 'grid',
-                styles: { fontSize: 8 },
+                styles: { fontSize: 7, cellPadding: 1.5, overflow: 'linebreak' },
                 headStyles: { fillColor: [93, 64, 55] }, // Brown color
                 columnStyles: {
-                    0: { cellWidth: 15 },
-                    1: { cellWidth: 20 },
-                    2: { cellWidth: 15 },
-                    3: { cellWidth: 20 },
-                    4: { cellWidth: 25 },
-                    5: { cellWidth: 30 },
-                    6: { cellWidth: 20 },
-                    7: { cellWidth: 20 },
-                    8: { cellWidth: 20 },
-                    9: { cellWidth: 20 },
-                    10: { cellWidth: 15 },
-                    11: { cellWidth: 40 }
+                    0: { cellWidth: 12 },   // Serial
+                    1: { cellWidth: 18 },   // Status
+                    2: { cellWidth: 22 },   // Tool No
+                    3: { cellWidth: 14 },   // TS Part
+                    4: { cellWidth: 20 },   // Type
+                    5: { cellWidth: 26 },   // Failure Reason
+                    6: { cellWidth: 34 },   // Issue
+                    7: { cellWidth: 20 },   // Reported By
+                    8: { cellWidth: 20 },   // Breakdown Date
+                    9: { cellWidth: 20 },   // Resolved By
+                    10: { cellWidth: 20 },  // Resolution Date
+                    11: { cellWidth: 22 },  // Duration
+                    12: { cellWidth: 'auto' } // Remarks
                 }
             });
-            
+
             // Save PDF
             const filename = `Technospace_Report_${fromDate}_to_${toDate}.pdf`;
             doc.save(filename);
